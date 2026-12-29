@@ -606,14 +606,20 @@
 
 /* Mobile: single column grid, no tabs */
 .skills-grid-mobile {
-  display: none;
+  display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
 }
 
-/* Desktop: hide mobile grid */
+/* Desktop: show all skills in a multi-column grid, hide category tabs */
 @media (min-width: 641px) {
-  .skills-grid-mobile { display: none; }
+  .skills-grid-mobile {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+  .skill-tabs,
+  .skill-panels {
+    display: none;
+  }
 }
 
 .skill-card {
