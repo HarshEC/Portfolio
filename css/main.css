@@ -376,12 +376,12 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
            cropped or pushed outside the viewport). */
         transform: scale(1);
 
-        /* Contain the video so the complete logo animation is visible
-           without cropping on portrait phone screens. */
-        object-fit: contain;
+        /* Cover fills the entire mobile viewport so the circular outline
+           nearly touches both left and right edges without letterbox bars. */
+        object-fit: cover;
         object-position: center;
 
-        /* Transparent background removes black letterbox bars so the
+        /* Transparent background removes any black letterbox bars so the
            teal-green website background shows behind the animation. */
         background: transparent;
     }
@@ -885,14 +885,14 @@ video {
     height: 100%;
     min-width: 100%;
     min-height: 100%;
-    /* Contain the video so the complete logo animation is visible
-       without cropping on portrait phone screens. */
-    object-fit: contain;
+    /* Cover fills the entire mobile viewport so the circular outline
+       nearly touches both left and right edges without letterbox bars. */
+    object-fit: cover;
     object-position: center;
     /* Mobile: logo animation fits exactly inside the phone screen. */
     transform: scale(1);
 
-    /* Transparent background removes black letterbox bars so the
+    /* Transparent background removes any black letterbox bars so the
        teal-green website background shows behind the animation. */
     background: transparent;
   }
