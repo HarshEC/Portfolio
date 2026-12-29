@@ -380,6 +380,10 @@ button { font-family: inherit; background: none; border: none; cursor: pointer; 
            without cropping on portrait phone screens. */
         object-fit: contain;
         object-position: center;
+
+        /* Transparent background removes black letterbox bars so the
+           teal-green website background shows behind the animation. */
+        background: transparent;
     }
 }
 
@@ -887,6 +891,10 @@ video {
     object-position: center;
     /* Mobile: logo animation fits exactly inside the phone screen. */
     transform: scale(1);
+
+    /* Transparent background removes black letterbox bars so the
+       teal-green website background shows behind the animation. */
+    background: transparent;
   }
 
   .hero-content {

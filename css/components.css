@@ -332,6 +332,10 @@
   .about-grid { grid-template-columns: 1fr; text-align: center; }
   .about-photo { margin: 0 auto; }
   .about-facts { text-align: left; }
+
+  /* Mobile: remove dark hero overlay so the teal-green background and
+     the logo animation's blue-purple glow show through clearly. */
+  .hero::after { background: transparent; }
 }
 
 .services-grid {
