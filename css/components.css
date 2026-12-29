@@ -964,6 +964,17 @@
   .reel-video { min-height: 0; max-height: 80vh; }
   .reels-meta { inset: 1rem; }
 
+  /* Mobile: ensure native Showreel controls are visible and touch-friendly */
+  .reel-video {
+    overflow: visible;
+  }
+
+  .reel-video::-webkit-media-controls-panel,
+  .reel-video::-webkit-media-controls {
+    display: block !important;
+    visibility: visible !important;
+  }
+
   /* Skills: hide tabs/panels, show mobile grid */
   .skill-tabs { display: none; }
   .skill-panels { display: none; }
