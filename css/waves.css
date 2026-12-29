@@ -1,0 +1,181 @@
+/* =================================
+   OPTION 4 — TEAL GREEN + GOLD
+   Cinematic wave background artwork.
+
+   Shared gradients live in the inline <svg class="wave-defs"> in index.html
+   and are referenced document-wide via url(#...). Each section owns one
+   <div class="waves"><svg> layer with its own organic path composition.
+   ================================= */
+
+.wave-defs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- layer shell ---------- */
+
+.waves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Content always sits above the artwork. */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full composition drawn at 1440x600, rendered as a wide band so the
+   curves always run off both screen edges (never a floating decal). */
+.waves svg {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: auto;
+  aspect-ratio: 1440 / 600;
+}
+
+/* ---------- per-section placement ----------
+   Same artwork reads differently through position, flip and crop. */
+
+.waves--hero { z-index: 2; }
+.waves--hero svg { bottom: -6%; opacity: .9; }
+
+.waves--about svg { top: 44%; transform: translateY(-50%); }
+
+.waves--reels svg {
+  bottom: -12%;
+  left: -34%;
+  width: 158%;
+}
+
+.waves--skills svg { bottom: -10%; left: -20%; width: 140%; }
+
+.waves--projects svg { bottom: -4%; left: -8%; width: 122%; }
+
+.waves--certificates svg {
+  top: -14%;
+  left: -26%;
+  width: 152%;
+  transform: scaleY(-1);
+}
+
+.waves--contact svg { bottom: -8%; left: -30%; width: 158%; }
+
+/* ---------- paint roles ---------- */
+
+.w-fill--far   { fill: url(#wHillFar); }
+.w-fill--mid   { fill: url(#wHillMid); }
+.w-fill--near  { fill: url(#wHillNear); }
+
+.w-stroke--teal {
+  fill: none;
+  stroke: url(#wTeal);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.w-stroke--glow {
+  fill: none;
+  stroke: url(#wGold);
+  stroke-width: 11;
+  stroke-linecap: round;
+  opacity: .42;
+  filter: blur(6px);
+}
+
+.w-stroke--core {
+  fill: none;
+  stroke: url(#wGold);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.w-stroke--coreR { stroke: url(#wGoldR); }
+.w-stroke--glowR { stroke: url(#wGoldR); }
+
+/* Soft teal halo hugging the crest — the ambient light the contours sit in. */
+.w-stroke--halo {
+  fill: none;
+  stroke: url(#wGlowTeal);
+  stroke-width: 36;
+  stroke-linecap: round;
+  opacity: .55;
+  filter: blur(15px);
+}
+.w-stroke--haloR { stroke: url(#wGlowTealR); opacity: .5; }
+
+/* A single bright glint travels the contour (pathLength = 1000). */
+.w-glint {
+  fill: none;
+  stroke: #FFEFC8;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 130 870;
+  opacity: .9;
+}
+
+.w-amb--gold { opacity: .55; }
+
+/* ---------- motion: slow, seamless, cinematic ---------- */
+
+.w-drift--a { animation: wDriftA 54s ease-in-out infinite alternate; }
+.w-drift--b { animation: wDriftB 72s ease-in-out infinite alternate; }
+.w-drift--c { animation: wDriftC 63s ease-in-out infinite alternate; }
+
+.w-stroke--glow,
+.w-stroke--glowR,
+.w-stroke--halo,
+.w-stroke--haloR { animation: wBreathe 9s ease-in-out infinite alternate; }
+
+.w-glint { animation: wTravel 15s linear infinite; }
+
+.w-amb { animation: wAmbient 32s ease-in-out infinite alternate; }
+
+@keyframes wDriftA {
+  from { transform: translate(-34px, 0); }
+  to   { transform: translate(34px, 8px); }
+}
+@keyframes wDriftB {
+  from { transform: translate(30px, -6px); }
+  to   { transform: translate(-30px, 6px); }
+}
+@keyframes wDriftC {
+  from { transform: translate(18px, 10px); }
+  to   { transform: translate(-22px, -8px); }
+}
+@keyframes wBreathe {
+  from { opacity: .3; }
+  to   { opacity: .58; }
+}
+@keyframes wTravel {
+  to { stroke-dashoffset: -1000; }
+}
+@keyframes wAmbient {
+  from { opacity: .55; transform: translate(-26px, 12px); }
+  to   { opacity: .95; transform: translate(30px, -14px); }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 768px) {
+  .waves svg { left: -18%; width: 136%; }
+  .waves--reels svg,
+  .waves--certificates svg { left: -30%; width: 160%; }
+  .waves--contact svg { left: -34%; width: 168%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-drift--a, .w-drift--b, .w-drift--c,
+  .w-stroke--glow, .w-stroke--glowR,
+  .w-stroke--halo, .w-stroke--haloR,
+  .w-glint, .w-amb { animation: none; }
+}
